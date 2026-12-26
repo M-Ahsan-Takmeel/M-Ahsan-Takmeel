@@ -1,81 +1,36 @@
-# 💫 About Me:
-Hi, I’m Ahsan Takmeel<br>I’m a passionate AI Engineer exploring Automation, GEN AI, and Machine Learning.<br>I love building projects, learning new technologies, and turning ideas into functional solutions.<br>My focus is on improving my skills every day, Networking with people like me and contributing to impactful work in tech.
+[![Ahsan Takmeel · Quant Developer · Forex and PSX trader. The heatmap shows correlations between institutional flows and future sector returns.](./flow.svg)](https://github.com/M-Ahsan-Takmeel/psx-flow-engine/blob/be653e0c054204b7e3c9ef50f3eeae2ce60ded4e/output/ic_matrix.csv)
 
+I’m **Ahsan Takmeel**, a quant developer trading forex and equities on the Pakistan Stock Exchange (PSX). I build research tools in Python to answer questions that come up when I trade.
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/Muhammad Ahsan Takmeel) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:ahsantakmeel516@gmail.com) 
+One I keep coming back to: **when the rupee weakens, which PSX sectors are most exposed, and how quickly does that exposure change?**
 
-## 🚀 Latest Project — Battleship AI
+My [**PSX Quant Regime Engine**](https://github.com/M-Ahsan-Takmeel/psx-quant-regime-engine) uses a Kalman filter to track how sensitive stocks and sectors are to USD/PKR and Brent crude. I then backtest sector rotation with execution delays, price limits, spreads and taxes.
 
-> **Nine AI agents. One hidden ship that fights back. Zero hard-coded `scipy`.**
+## Research & trading tools
 
-I built **Battleship AI**, a complete, reproducible AI project where nine hunter agents — one for each major AI course topic — compete against an enemy ship that moves after every salvo.
+| Question | What I built |
+| :--- | :--- |
+| Do institutional flows lead sector returns? | [**PSX Flow Engine**](https://github.com/M-Ahsan-Takmeel/psx-flow-engine) compares eight investor groups across seven sectors. The banner shows its [rank correlations](https://github.com/M-Ahsan-Takmeel/psx-flow-engine/blob/be653e0c054204b7e3c9ef50f3eeae2ce60ded4e/output/ic_matrix.csv). |
+| Does a trend signal survive trading costs? | [**PSX Backtester**](https://github.com/M-Ahsan-Takmeel/psx-quant-backtester) trades at the next open and compares a moving-average crossover with an RSI filter against buy-and-hold. |
+| How much can I risk per trade? | [**RiskLens**](https://github.com/M-Ahsan-Takmeel/RiskLens) simulates up to 2,000 equity paths to estimate how often a position size leads to a given drawdown. |
 
-The project includes a headless game engine, three enemy movement models (`E0`, `E1`, `E2`), nine textbook algorithms, a multiprocessing experiment runner, failure analysis, and a bright Tkinter dashboard designed for classroom demos and projectors.
+## Research note · The cost of sitting out
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/M-Ahsan-Takmeel/battleship-ai/main/docs/screenshots/gui_dashboard.png" alt="Battleship AI command-centre dashboard showing the board, belief heatmap, entropy chart, and agent performance" width="100%" />
-</p>
+I trained a random forest to predict whether a stock would close higher the next day. The strategy held cash on predicted down days. Here’s how that played out on two PSX stocks in the out-of-sample backtest.
 
-### 🧠 The nine agents
+| Stock | Strategy, net | Buy & hold | Difference |
+| :--- | ---: | ---: | ---: |
+| Lucky Cement `LUCK` | −11.53% | −13.34% | +1.81 pp |
+| Oil & Gas Development `OGDC` | +0.78% | +13.63% | −12.85 pp |
 
-| Agent | AI topic | Algorithm |
-|---|---|---|
-| **SEARCH** | Search | BFS, DFS, UCS, A* |
-| **GAME** | Game theory | Minimax, expectiminimax, alpha-beta |
-| **LP** | Linear programming | Zero-sum mixed strategy via simplex |
-| **BAYES** | Bayesian networks | Belief update without prediction |
-| **HMM** | Hidden Markov Models | Forward filtering with motion prediction |
-| **QL** | MDP / reinforcement learning | Tabular Q-learning over four tactics |
-| **CSP** | Constraint satisfaction | AC-3 + backtracking with MRV/LCV |
-| **LOGIC** | Logic | CNF knowledge base + DPLL entailment |
-| **GA** | Genetic algorithms | Evolved cell-scoring heuristic |
+On LUCK, the model beat the benchmark and still lost money. On OGDC, it caught just **27% of up days**. The first thing I’d check before changing the model is how much of each rally it spent in cash.
 
-### 📈 What the experiments showed
+[Read the experiment](https://github.com/M-Ahsan-Takmeel/psx-ml-predictor/tree/7ef91d6ab36cb60bc823e420e9324d3bd254237a#readme) · [Inspect the equity curves](https://github.com/M-Ahsan-Takmeel/psx-ml-predictor/blob/7ef91d6ab36cb60bc823e420e9324d3bd254237a/output/prediction_report.png)
 
-- **GAME** is the strongest agent in Mode A against the hardest enemy, sinking it in **23.5 shells** with 100% success.
-- **HMM** is best against the random drifter (**34.8 shells**) and dominates Mode B with a noisy radar, dropping to about **9 shells** per game.
-- **LP** stays close behind at **26.3–43.6 shells**, showing how a zero-sum mixed strategy works in practice.
-- **Wrong model = big penalty:** assuming the random enemy model (`E0`) while the real enemy is cautious (`E2`) costs **+35.5 shells**.
-- The full project has **227 passing tests** and regenerates all CSVs, plots, and trained models from scripts.
+## AI & software development
 
-| Performance comparison | HMM model mismatch |
-|---|---|
-| ![Shells by agent and enemy](https://raw.githubusercontent.com/M-Ahsan-Takmeel/battleship-ai/main/results/shells_by_agent_enemy.png) | ![HMM mismatch matrix](https://raw.githubusercontent.com/M-Ahsan-Takmeel/battleship-ai/main/results/mismatch_matrix.png) |
+I also build software outside markets. In [**Battleship AI**](https://github.com/M-Ahsan-Takmeel/battleship-ai), I put nine agents up against a moving target to see how they handle incomplete information. In [**HierVault**](https://github.com/M-Ahsan-Takmeel/hiervault), I built a vault that lets you switch access controls on and off to see which operations each policy blocks.
 
-### ⚡ Quick start
+If you’re working with PSX data, testing trading strategies or building AI tools, I’d love to compare notes.
 
-```bash
-git clone https://github.com/M-Ahsan-Takmeel/battleship-ai.git
-cd battleship-ai
-pip install -r requirements.txt
-python3 -m battleship.gui
-```
-
-[![View Repository](https://img.shields.io/badge/GitHub-Battleship%20AI-0f2744?style=for-the-badge&logo=github)](https://github.com/M-Ahsan-Takmeel/battleship-ai)
-[![Course Mapping](https://img.shields.io/badge/Docs-Course%20Mapping-047857?style=for-the-badge&logo=markdown)](https://github.com/M-Ahsan-Takmeel/battleship-ai/blob/main/docs/course_mapping.md)
-
----
-
-## 📌 Project List
-
-| Project | What it does |
-|---|---|
-| 🚢 **[Battleship AI](https://github.com/M-Ahsan-Takmeel/battleship-ai)** | 9 AI agents vs an evading enemy ship — search, game theory, LP, Bayes, HMM, Q-learning, CSP, logic, GA, experiments, and a Tkinter dashboard. |
-| 🔐 **[HierVault](https://github.com/M-Ahsan-Takmeel/hiervault)** | Priority-based secure vault with Bell-LaPadula and Biba models and a `SECURE_MODE` switch for attack/defence demos. |
-| 📊 **[PSX Flow Engine](https://github.com/M-Ahsan-Takmeel/psx-flow-engine)** | PSX/NCCPL institutional flow analytics with lead-lag IC, sector rotation, HMM regimes, and a dark heatmap. |
-| 🤖 **[PSX ML Predictor](https://github.com/M-Ahsan-Takmeel/psx-ml-predictor)** | Leak-free ML pipeline predicting next-day price direction for Pakistan Stock Exchange equities. |
-| 📉 **[RiskLens](https://github.com/M-Ahsan-Takmeel/RiskLens)** | Position sizing and risk-of-ruin simulator. |
-| 📑 **[Glance](https://github.com/M-Ahsan-Takmeel/Glance)** | Turns `.docx` documents into clean, navigable slide presentations with AI-structured content. |
-
-# 💻 Tech Stack:
-![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![mlflow](https://img.shields.io/badge/mlflow-%23d9ead3.svg?style=for-the-badge&logo=numpy&logoColor=blue) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=M-Ahsan-Takmeel&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=M-Ahsan-Takmeel&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=M-Ahsan-Takmeel&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
-
----
-[![](https://visitcount.itsvg.in/api?id=M-Ahsan-Takmeel&icon=0&color=0)](https://visitcount.itsvg.in)
-
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+[LinkedIn](https://www.linkedin.com/in/muhammad-ahsan-takmeel-131539382/) · [Email](mailto:ahsantakmeel516@gmail.com) · [All repositories](https://github.com/M-Ahsan-Takmeel?tab=repositories)
